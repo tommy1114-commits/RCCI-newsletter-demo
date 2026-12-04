@@ -7,7 +7,7 @@
   <title>RCCI INSIGHTS｜關鍵研究誌・創刊號</title>
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/concept-a.css">
-  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script>
+  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script><script src="../js/research-drafts.js"></script>
 </head>
 <body>
   <a class="skip" href="#director">跳至主任的話</a>
@@ -16,8 +16,8 @@
   <script>
     const issueRoot = document.querySelector('#issue');
     const {issue, publisher, facility} = window.RCCI;
-    const quantum = {id:'computing', author:'陳啟東老師', portrait:'author-chen.jpg', en:'Quantum Computing', title:'量子電腦如何驗證一次運算？', dek:'從量子位元的控制到讀出，測試是連結硬體與運算結果的一環。', body:['研究者設計量子電路，透過控制訊號操作量子位元，再重複量測，觀察輸出結果的分布。這些資料有助於辨識控制誤差，並比較不同實驗條件。'], image:'exchange.jpg',caption:'量子電腦模型，取自中心研究素材。',url:'https://rcci.sinica.edu.tw/thematic.php?id=5'};
-    const ocean = {id:'ocean', author:'夏復國副主任', portrait:'author-shiah.jpg', en:'Ocean Observation',title:'海洋觀測如何描繪水下環境？',dek:'船上的一套儀器，可以記錄不同深度的海水狀態。',body:['研究人員在觀測站位部署設備，量測水溫、鹽度等參數，並記錄時間、位置與深度。把不同站位或時段的紀錄放在一起，才能看出海洋環境如何變化。'],url:'https://tai-mos.rcci.tw/'};
+    const quantum = {id:'computing', author:'陳啟東老師', portrait:'author-chen.jpg', en:'Quantum Computing', title:'量子電腦如何驗證一次運算？', dek:'從量子位元的控制到讀出，測試是連結硬體與運算結果的一環。', draft:window.researchDrafts.computing, image:'exchange.jpg',caption:'量子電腦模型，取自中心研究素材。',url:'https://rcci.sinica.edu.tw/thematic.php?id=5'};
+    const ocean = {id:'ocean', author:'夏復國副主任', portrait:'author-shiah.jpg', en:'Ocean Observation',title:'海洋觀測如何描繪水下環境？',dek:'船上的一套儀器，可以記錄不同深度的海水狀態。',draft:window.researchDrafts.ocean,url:'https://tai-mos.rcci.tw/'};
     const directorMessage = window.directorMessage;
     const emailPreview = new URLSearchParams(location.search).get('view') === 'email';
     const safe = value => String(value).replace(/[&<>"']/g, character => ({
@@ -41,9 +41,16 @@
       '<h3>' + safe(story.title) + '</h3>',
       '<div class="field-author"><img src="../assets/images/' + safe(story.portrait) +
         '" width="56" height="56" alt=""><span>作者&nbsp; <strong>' + safe(story.author) + '</strong></span></div>',
-      '<p class="field-dek">' + safe(story.dek) + '</p>',
-      '<div class="prose">' + bodyCopy(story.body) + '</div>',
-      link(story.url, story.id === 'computing' ? '認識量子電腦專題中心' : '前往台灣海洋觀測系統核心設施'),
+      '<p class="field-dek">' + safe(emailPreview ? story.draft.summary : story.dek) + '</p>',
+      emailPreview
+        ? '<div class="prose"></div>'
+        : '<div class="prose"><p class="small-note">編輯草稿，待作者審閱</p>' + bodyCopy(story.draft.body) +
+          (story.id === 'ocean' ? '<p>' + link('https://oceanexplorer.noaa.gov/ocean-fact/ctd/', '參考資料：NOAA 的 CTD 觀測說明') + '</p>' : '') +
+          '</div>',
+      emailPreview
+        ? '<a class="editorial-link" href="concept-a.html#' + safe(story.id) + '" target="_blank" rel="noopener">閱讀' +
+          (story.id === 'computing' ? '量子電腦' : '海洋觀測') + '全文</a>'
+        : link(story.url, story.id === 'computing' ? '認識量子電腦專題中心' : '前往台灣海洋觀測系統核心設施'),
       '</div></article>'
     ].join('');
     const sectionData = window.RCCISections;
