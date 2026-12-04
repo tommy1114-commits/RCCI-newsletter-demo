@@ -1,5 +1,5 @@
 const variants = {
-  a: { label: "A 科學編輯", issue: "designs/concept-a.html?v=research-fulltext", mail: "designs/concept-a.html?view=email&v=research-fulltext" },
+  a: { label: "A 科學編輯", issue: "designs/concept-a.html?v=research-columns", mail: "designs/concept-a.html?view=email&v=research-columns" },
   b: { label: "B 機構期刊", issue: "designs/concept-b.html" },
   c: { label: "C 前沿觀察", issue: "designs/concept-c.html" },
   original: { label: "原始設計", issue: "designs/original/website.html", mail: "designs/original.html" },

@@ -221,3 +221,35 @@ figcaption { font-size: .8125rem; line-height: 1.48; color: var(--muted); margin
   .feature-grid .field h3 { align-self: start; }
   .feature-grid .field .editorial-link { justify-self: start; align-self: start; }
 }.field .research-fulltext{padding:7px 13px;background:#254137;color:#fff5e5;text-decoration:none}.field .research-fulltext:hover{background:#34564a;text-decoration:underline}
+
+/* Long-form columns, with image spaces inside the reading flow. */
+.research-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(38px, 6vw, 90px);
+}
+.research-columns .field {
+  width: min(100%, 790px);
+  margin-inline: auto;
+  scroll-margin-top: 22px;
+}
+.research-columns .field + .field {
+  border-top: 2px solid var(--line);
+  padding-top: clamp(22px, 4vw, 45px);
+}
+.research-columns .field-copy { max-width: none; padding-top: 16px; }
+.research-columns .field h3 { font-size: clamp(1.65rem, 3.4vw, 2.65rem); line-height: 1.22; }
+.research-columns .field > .photo img { width: 100%; aspect-ratio: 1.85; object-fit: cover; }
+.research-columns .prose { max-width: 42rem; margin-inline: auto; }
+.research-columns .column-image { margin: 24px 0; }
+.column-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: clamp(115px, 20vw, 205px);
+  border: 1px dashed #839182;
+  background: #edf0e6;
+  text-align: center;
+  padding: 12px;
+}
+.column-image-placeholder figcaption { color: #3e5147; font-size: .85rem; }
+

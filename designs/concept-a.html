@@ -6,8 +6,8 @@
   <meta name="description" content="中央研究院關鍵議題研究中心出版的《關鍵研究誌》創刊號，從量子電腦到海洋觀測，探索關鍵科技的研究現場。">
   <title>RCCI INSIGHTS｜關鍵研究誌・創刊號</title>
   <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/concept-a.css?v=research-fulltext">
-  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script><script src="../js/research-drafts.js?v=research-fulltext"></script>
+  <link rel="stylesheet" href="../css/concept-a.css?v=research-columns">
+  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script><script src="../js/research-drafts.js?v=research-columns"></script>
 </head>
 <body>
   <a class="skip" href="#director">跳至主任的話</a>
@@ -32,6 +32,25 @@
       '><figcaption>' + safe(caption) + '</figcaption></figure>';
     const chapterLinks = links => '<ul class="chapter-links">' +
       links.map(({label,url}) => '<li>' + link(url,label) + '</li>').join('') + '</ul>';
+    const imageSlots = {
+      computing: [
+        { after: 2, label: '預留圖片｜超導量子位元與控制設備' },
+        { after: 5, label: '預留圖片｜基準測試結果或量測流程圖' }
+      ],
+      ocean: [
+        { after: 2, label: '預留圖片｜CTD 與採水架的設備近照' },
+        { after: 5, label: '預留圖片｜海水剖面圖或長期觀測站位圖' }
+      ]
+    };
+    const storyCopy = story => story.draft.body.map((paragraph, index) => {
+      const slot = imageSlots[story.id].find(item => item.after === index + 1);
+      const copy = bodyCopy([paragraph]);
+      if (!slot) return copy;
+      if (slot.image) return copy + photo(slot.image, slot.label, 'column-image');
+      return copy + '<figure class="column-image column-image-placeholder"><figcaption>' +
+        safe(slot.label) + '</figcaption></figure>';
+    }).join('');
+
     const article = (story, number) => [
       '<article class="field field-' + safe(story.id) + '" id="' + safe(story.id) + '">',
       story.id === 'ocean'
@@ -44,11 +63,11 @@
       '<p class="field-dek">' + safe(emailPreview ? story.draft.summary : story.dek) + '</p>',
       emailPreview
         ? '<div class="prose"></div>'
-        : '<div class="prose"><p class="small-note">編輯草稿，待作者審閱</p>' + bodyCopy(story.draft.body) +
+        : '<div class="prose"><p class="small-note">編輯草稿，待作者審閱</p>' + storyCopy(story) +
           (story.id === 'ocean' ? '<p>' + link('https://oceanexplorer.noaa.gov/ocean-fact/ctd/', '參考資料：NOAA 的 CTD 觀測說明') + '</p>' : '') +
           '</div>',
       emailPreview
-        ? '<a class="editorial-link research-fulltext" href="concept-a.html?v=research-fulltext#' + safe(story.id) + '" target="_blank" rel="noopener">閱讀' +
+        ? '<a class="editorial-link research-fulltext" href="concept-a.html?v=research-columns#' + safe(story.id) + '" target="_blank" rel="noopener">閱讀' +
           (story.id === 'computing' ? '量子電腦' : '海洋觀測') + '全文</a>'
         : link(story.url, story.id === 'computing' ? '認識量子電腦專題中心' : '前往台灣海洋觀測系統核心設施'),
       '</div></article>'
@@ -84,11 +103,11 @@
         '</section>',
         '<nav class="contents page" aria-label="本期目錄">',
           '<h2>本期目錄</h2>',
-          '<ul><li>' + link('#director','主任的話') + '</li><li>' + link('#features','研究焦點') + '</li><li>' + link('#exchange','產學交流') + '</li><li>' + link('#updates','設施快訊與公告') + '</li><li>' + link('#facilities','設施網站與預約') + '</li></ul>',
+          '<ul><li>' + link('#director','主任的話') + '</li><li>' + link('#features','專題報導') + '</li><li>' + link('#exchange','產學交流') + '</li><li>' + link('#updates','設施快訊與公告') + '</li><li>' + link('#facilities','設施網站與預約') + '</li></ul>',
         '</nav>',
         '<section class="features page" id="features" aria-labelledby="features-title">',
-          '<div class="features-heading"><h2 id="features-title">研究焦點</h2><p lang="en">Research Highlights</p></div>',
-          '<div class="feature-grid">',
+          '<div class="features-heading"><h2 id="features-title">專題報導</h2><p lang="en">Feature Stories</p></div>',
+          (emailPreview ? '<div class="feature-grid">' : '<div class="research-columns">'),
             article(quantum, '01'), article(ocean, '02'),
           '</div>',
         '</section>',
