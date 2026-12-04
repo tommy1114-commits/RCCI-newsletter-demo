@@ -6,8 +6,8 @@
   <meta name="description" content="中央研究院關鍵議題研究中心出版的《關鍵研究誌》創刊號，從量子電腦到海洋觀測，探索關鍵科技的研究現場。">
   <title>RCCI INSIGHTS｜關鍵研究誌・創刊號</title>
   <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/concept-a.css">
-  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script><script src="../js/research-drafts.js"></script>
+  <link rel="stylesheet" href="../css/concept-a.css?v=research-fulltext">
+  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script><script src="../js/research-drafts.js?v=research-fulltext"></script>
 </head>
 <body>
   <a class="skip" href="#director">跳至主任的話</a>
@@ -48,7 +48,7 @@
           (story.id === 'ocean' ? '<p>' + link('https://oceanexplorer.noaa.gov/ocean-fact/ctd/', '參考資料：NOAA 的 CTD 觀測說明') + '</p>' : '') +
           '</div>',
       emailPreview
-        ? '<a class="editorial-link" href="concept-a.html#' + safe(story.id) + '" target="_blank" rel="noopener">閱讀' +
+        ? '<a class="editorial-link research-fulltext" href="concept-a.html?v=research-fulltext#' + safe(story.id) + '" target="_blank" rel="noopener">閱讀' +
           (story.id === 'computing' ? '量子電腦' : '海洋觀測') + '全文</a>'
         : link(story.url, story.id === 'computing' ? '認識量子電腦專題中心' : '前往台灣海洋觀測系統核心設施'),
       '</div></article>'

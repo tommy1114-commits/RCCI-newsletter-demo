@@ -1,5 +1,5 @@
 const variants = {
-  a: { label: "A 科學編輯", issue: "designs/concept-a.html", mail: "designs/concept-a.html?view=email" },
+  a: { label: "A 科學編輯", issue: "designs/concept-a.html?v=research-fulltext", mail: "designs/concept-a.html?view=email&v=research-fulltext" },
   b: { label: "B 機構期刊", issue: "designs/concept-b.html" },
   c: { label: "C 前沿觀察", issue: "designs/concept-c.html" },
   original: { label: "原始設計", issue: "designs/original/website.html", mail: "designs/original.html" },
@@ -54,7 +54,7 @@ function update() {
   comparison.hidden = mode !== "compare";
   message.hidden = !opened;
   inbox.hidden = opened;
-  if (mode === "email") frameSource(mailFrame, active.mail || active.issue);
+  if (mode === "email") frameSource(mailFrame, (active.mail || active.issue) + location.hash);
   if (mode === "magazine") frameSource(issueFrame, active.issue);
   if (mode === "compare") {
     frameSource(beforeFrame, variants.original.issue);
