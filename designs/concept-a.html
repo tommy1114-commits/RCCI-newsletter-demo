@@ -16,8 +16,8 @@
   <script>
     const issueRoot = document.querySelector('#issue');
     const {issue, publisher, facility} = window.RCCI;
-    const quantum = {id:'computing', author:'陳啟東老師', portrait:'author-chen.jpg', en:'Quantum Computing', title:'量子電腦如何驗證一次運算？', dek:'從量子位元的控制到讀出，測試是連結硬體與運算結果的一環。', draft:window.researchDrafts.computing, image:'exchange.jpg',caption:'量子電腦模型，取自中心研究素材。',url:'https://rcci.sinica.edu.tw/thematic.php?id=5'};
-    const ocean = {id:'ocean', author:'夏復國副主任', portrait:'author-shiah.jpg', en:'Ocean Observation',title:'海洋觀測如何描繪水下環境？',dek:'船上的一套儀器，可以記錄不同深度的海水狀態。',draft:window.researchDrafts.ocean,url:'https://tai-mos.rcci.tw/'};
+    const quantum = {id:'computing', author:'量子電腦專題中心 執行長 陳啟東', portrait:'author-chen.jpg', en:'Quantum Computing', title:'量子電腦如何驗證一次運算？', dek:'從量子位元的控制到讀出，測試是連結硬體與運算結果的一環。', draft:window.researchDrafts.computing, image:'exchange.jpg',caption:'量子電腦模型，取自中心研究素材。',url:'https://rcci.sinica.edu.tw/thematic.php?id=5'};
+    const ocean = {id:'ocean', author:'關鍵議題研究中心 副主任 夏復國', portrait:'author-shiah.jpg', en:'Ocean Observation',title:'海洋觀測如何描繪水下環境？',dek:'船上的一套儀器，可以記錄不同深度的海水狀態。',draft:window.researchDrafts.ocean,url:'https://tai-mos.rcci.tw/'};
     const directorMessage = window.directorMessage;
     const emailPreview = new URLSearchParams(location.search).get('view') === 'email';
     const safe = value => String(value).replace(/[&<>"']/g, character => ({
