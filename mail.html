@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開啟 RCCI INSIGHTS 郵件</title>
+<script>
+const variant = new URLSearchParams(location.search).get("design");
+const design = ["a","b","c","original"].includes(variant) ? variant : "a";
+location.replace("index.html?view=mail&design=" + design);
+</script></head>
+<body><a href="index.html?view=mail">開啟 RCCI INSIGHTS 郵件</a></body></html>

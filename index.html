@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCCI INSIGHTS｜關鍵研究誌・設計預覽</title>
+<link rel="stylesheet" href="css/preview.css"><script defer src="js/preview.js"></script></head>
+<body>
+<header class="studio">
+  <div class="studio-title"><img src="assets/logos/rcci.png" width="43" height="43" alt=""><div><h1>RCCI INSIGHTS</h1><p>關鍵研究誌・創刊號設計預覽</p></div></div>
+  <div class="controls">
+    
+    <fieldset><legend>情境</legend><button type="button" data-mode="email" aria-pressed="true">郵件開信</button><button type="button" data-mode="magazine" aria-pressed="false">獨立刊物</button></fieldset>
+    <fieldset><legend>視窗寬度</legend><button type="button" data-device="desktop" aria-pressed="true">桌面</button><button type="button" data-device="tablet" aria-pressed="false">平板</button><button type="button" data-device="mobile" aria-pressed="false">手機</button></fieldset>
+  </div>
+  <div class="mode-note" id="mode-note" role="status"><span></span><div class="shortcuts"><a id="immersive-mail" href="mail.html">全螢幕開信</a><a id="open-design" href="designs/concept-a.html" target="_blank" rel="noopener">在新分頁開啟完整刊物</a></div></div>
+</header>
+<main class="stage">
+  <div class="device" id="device" data-device="desktop" data-mode="email">
+    <div class="mail" id="mail">
+      <header class="mail-top">
+        <div class="mail-brand"><span aria-hidden="true">✉</span> 郵件</div>
+        <form class="search" role="search" id="mail-search"><button type="submit" aria-label="搜尋郵件">⌕</button><input type="search" aria-label="搜尋郵件" placeholder="搜尋郵件" id="mail-query"></form>
+        <span class="mail-user" aria-hidden="true">R</span>
+      </header>
+      <aside class="mail-sidebar" aria-label="郵件資料夾">
+        <button type="button" class="folder" id="sidebar-inbox"><span aria-hidden="true">▣</span> 收件匣 <b>1</b></button>
+        <button type="button" class="folder muted" id="starred-inbox"><span aria-hidden="true">☆</span> 已加星號</button>
+      </aside>
+      <section class="mail-window" aria-label="郵件閱讀區">
+        <div class="mail-toolbar"><button type="button" id="back-mail">← <span>收件匣</span></button><span class="mail-actions"><a id="exit-mail" href="index.html" hidden>設計展示</a><button type="button" id="read-magazine">獨立閱讀本期</button></span></div>
+        <div class="message" id="message">
+          <header class="message-head">
+            <h2 id="mail-subject">RCCI INSIGHTS｜關鍵研究誌・創刊號</h2>
+            <div class="sender"><img src="assets/logos/rcci.png" width="38" height="38" alt=""><div><strong>中央研究院關鍵議題研究中心</strong><span>寄給我</span></div><time datetime="2027-04">2027 年 4 月</time><button class="mail-star" type="button" id="mail-star" aria-pressed="false" aria-label="加星號">☆</button></div>
+          </header>
+          <iframe title="刊物郵件內容" id="mail-frame" src="designs/concept-a.html?view=email"></iframe>
+        </div>
+        <section class="inbox" id="inbox" aria-label="收件匣" hidden><h2 id="inbox-heading" tabindex="-1">收件匣</h2><p id="inbox-status" role="status"></p><button type="button" id="inbox-open"><strong>關鍵議題研究中心</strong><span>RCCI INSIGHTS｜關鍵研究誌・創刊號</span><time datetime="2027-04">2027 年 4 月</time></button></section>
+      </section>
+    </div>
+    <iframe title="獨立刊物" id="issue-frame" hidden></iframe>
+    <div id="comparison" class="comparison" hidden>
+      <section class="compare-pane"><h2>原始設計</h2><iframe title="原始設計比較" id="before-frame"></iframe></section>
+      <section class="compare-pane"><h2 id="compare-title">A 科學編輯</h2><iframe title="新版設計比較" id="after-frame"></iframe></section>
+    </div>
+  </div>
+</main>
+</body></html>

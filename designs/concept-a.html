@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="中央研究院關鍵議題研究中心出版的《關鍵研究誌》創刊號，從量子電腦到海洋觀測，探索關鍵科技的研究現場。">
+  <title>RCCI INSIGHTS｜關鍵研究誌・創刊號</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/concept-a.css">
+  <script src="../js/content.js"></script><script src="../js/director-message.js"></script><script src="../js/issue-sections.js"></script>
+</head>
+<body>
+  <a class="skip" href="#director">跳至主任的話</a>
+  <div id="issue"></div>
+  <noscript>請啟用 JavaScript 以開啟本機刊物。</noscript>
+  <script>
+    const issueRoot = document.querySelector('#issue');
+    const {issue, publisher, facility} = window.RCCI;
+    const quantum = {id:'computing', author:'陳啟東老師', portrait:'author-chen.jpg', en:'Quantum Computing', title:'量子電腦如何驗證一次運算？', dek:'從量子位元的控制到讀出，測試是連結硬體與運算結果的一環。', body:['研究者設計量子電路，透過控制訊號操作量子位元，再重複量測，觀察輸出結果的分布。這些資料有助於辨識控制誤差，並比較不同實驗條件。'], image:'exchange.jpg',caption:'量子電腦模型，取自中心研究素材。',url:'https://rcci.sinica.edu.tw/thematic.php?id=5'};
+    const ocean = {id:'ocean', author:'夏復國副主任', portrait:'author-shiah.jpg', en:'Ocean Observation',title:'海洋觀測如何描繪水下環境？',dek:'船上的一套儀器，可以記錄不同深度的海水狀態。',body:['研究人員在觀測站位部署設備，量測水溫、鹽度等參數，並記錄時間、位置與深度。把不同站位或時段的紀錄放在一起，才能看出海洋環境如何變化。'],url:'https://tai-mos.rcci.tw/'};
+    const directorMessage = window.directorMessage;
+    const emailPreview = new URLSearchParams(location.search).get('view') === 'email';
+    const safe = value => String(value).replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+    const bodyCopy = paragraphs => paragraphs.map(paragraph => '<p>' + safe(paragraph) + '</p>').join('');
+    const link = (url, text, className = 'editorial-link') =>
+      '<a class="' + safe(className) + '" href="' + safe(url) + '">' + safe(text) + '</a>';
+    const photo = (image, caption, className = '', eager = false) =>
+      '<figure class="photo ' + safe(className) + '"><img src="../assets/images/' + safe(image) +
+      '" alt="' + safe(caption) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') +
+      '><figcaption>' + safe(caption) + '</figcaption></figure>';
+    const chapterLinks = links => '<ul class="chapter-links">' +
+      links.map(({label,url}) => '<li>' + link(url,label) + '</li>').join('') + '</ul>';
+    const article = (story, number) => [
+      '<article class="field field-' + safe(story.id) + '" id="' + safe(story.id) + '">',
+      story.id === 'ocean'
+        ? photo('ocean-detail-a.jpg', '船上研究人員與海洋觀測設備。影像取自中心研究素材。')
+        : photo(story.image, story.caption),
+      '<div class="field-copy"><div class="field-label"><span>' + number + '</span><span lang="en">' + safe(story.en) + '</span></div>',
+      '<h3>' + safe(story.title) + '</h3>',
+      '<div class="field-author"><img src="../assets/images/' + safe(story.portrait) +
+        '" width="56" height="56" alt=""><span>作者&nbsp; <strong>' + safe(story.author) + '</strong></span></div>',
+      '<p class="field-dek">' + safe(story.dek) + '</p>',
+      '<div class="prose">' + bodyCopy(story.body) + '</div>',
+      link(story.url, story.id === 'computing' ? '認識量子電腦專題中心' : '前往台灣海洋觀測系統核心設施'),
+      '</div></article>'
+    ].join('');
+    const sectionData = window.RCCISections;
+
+    const activityList = (entries, className = '') =>
+      '<ul class="activity-list ' + safe(className) + '">' +
+      entries.map(([date, category, title, url]) =>
+        '<li><a href="' + safe(url) + '"><time datetime="' + safe(date) + '">' + safe(date.slice(5).replace('-', '.')) +
+        '</time><span class="activity-text"><span class="activity-category">' + safe(category) + '</span><strong>' +
+        safe(title) + '</strong></span><span aria-hidden="true" class="activity-open">↗</span></a></li>'
+      ).join('') + '</ul>';
+    const facilityList = entries => '<ul class="facility-directory">' + entries.map(([label, name, id, file]) =>
+      '<li><a href="https://rcci.sinica.edu.tw/facility.php?id=' + safe(id) + '"><span class="facility-mark"><img src="../assets/logos/facility-' +
+      safe(file) + '.png" alt="" width="68" height="68"></span><span class="facility-code">' + safe(label) + '</span><strong>' +
+      safe(name) + '</strong></a></li>').join('') + '</ul>';
+    issueRoot.innerHTML = [
+      '<header class="mast page" id="top">',
+        '<div class="publisher-line">',
+          '<a class="publisher" href="' + safe(publisher.url) + '"><img src="../assets/logos/rcci.png" width="35" height="35" alt=""><span>' + safe(publisher.name) + '</span></a>',
+          '<p class="issue-meta"><span lang="en">' + safe(issue.volume) + '</span><span>' + safe(issue.label) + '</span><span lang="en">' + safe(issue.dateEn) + '</span><span>' + safe(issue.frequency) + '</span></p>',
+        '</div>',
+        '<div class="brand-lockup"><h1 lang="en">RCCI INSIGHTS</h1><p>關鍵研究誌</p></div>',
+      '</header>',
+      '<main>',
+        '<section class="director page" id="director" aria-labelledby="director-title">',
+          '<div class="director-rail"><p class="section-label">主任的話</p><p class="small-note">創刊號｜編輯示稿</p><figure class="director-portrait"><img src="../assets/images/director-li.jpg" width="700" height="900" alt="李超煌主任"><figcaption>李超煌 主任</figcaption></figure></div>',
+          '<div class="director-copy"><h2 id="director-title">' + safe(directorMessage.title) + '</h2><div class="prose">' + (emailPreview
+            ? bodyCopy([directorMessage.summary]) + '<a class="editorial-link" href="concept-a.html#director" target="_blank" rel="noopener">閱讀主任的話全文</a>'
+            : bodyCopy(directorMessage.body) + link('https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/', '參考資料：IPCC 第六次評估綜合報告')) + '</div></div>',
+          photo('campus.jpg','中央研究院南部院區研究大樓','director-photo'),
+        '</section>',
+        '<nav class="contents page" aria-label="本期目錄">',
+          '<h2>本期目錄</h2>',
+          '<ul><li>' + link('#director','主任的話') + '</li><li>' + link('#features','研究焦點') + '</li><li>' + link('#exchange','產學交流') + '</li><li>' + link('#updates','設施快訊與公告') + '</li><li>' + link('#facilities','設施網站與預約') + '</li></ul>',
+        '</nav>',
+        '<section class="features page" id="features" aria-labelledby="features-title">',
+          '<div class="features-heading"><h2 id="features-title">研究焦點</h2><p lang="en">Research Highlights</p></div>',
+          '<div class="feature-grid">',
+            article(quantum, '01'), article(ocean, '02'),
+          '</div>',
+        '</section>',
+        '<section class="exchange" id="exchange" aria-labelledby="exchange-title"><div class="exchange-inner page">',
+          '<div class="exchange-copy"><p class="section-label">2026 年 6 月 4 日至 12 月 4 日</p><h2 id="exchange-title">產學交流</h2>',
+          activityList(sectionData.exchange),
+          link('https://rcci.sinica.edu.tw/newsList.php','查看 RCCI 最新消息') + '</div>',
+          '<div class="exchange-gallery">',
+            photo('exchange-singapore.jpg','11 月 9 日｜新加坡國家量子辦公室及產學研代表團'),
+            photo('exchange-france-us.jpg','11 月 9 日｜法國 Quandela 與美國 AWS 代表'),
+            photo('exchange-denmark.jpg','11 月 3 日｜丹麥量子團隊'),
+          '</div>',
+        '</div></section>',
+        '<section class="updates page" id="updates" aria-labelledby="updates-title">',
+          '<div class="updates-copy"><p class="section-label">截至 2026 年 12 月 4 日</p><h2 id="updates-title">設施快訊與活動公告</h2>',
+          activityList(sectionData.updates, 'updates-list'),
+          chapterLinks([{label:'查看活動公告',url:'https://rcci.sinica.edu.tw/newsList2.php'},{label:'查看人才招募',url:'https://rcci.sinica.edu.tw/recruitments.php'}]),
+          '</div>',
+        '</section>',
+        '<section class="facility page" id="facilities" aria-labelledby="facilities-title">',
+          '<header class="directory-header"><p class="section-label">研究支援</p><h2 id="facilities-title">設施網站與預約</h2><p>點選設施查看服務項目、使用規則與申請方式。</p></header>',
+          facilityList(sectionData.facilities),
+          '<div class="directory-booking"><div>' + link(facility.booking,'開啟儀器預約系統') + link('https://rcci.sinica.edu.tw/charge.php','查看收費流程') + '</div>',
+          '<a class="qr" href="' + safe(facility.booking) + '"><img src="../assets/images/qr.png" alt="RCCI 儀器預約系統 QR Code" width="76" height="76" loading="lazy"></a></div>',
+        '</section>',
+
+      '</main>',
+      '<footer class="footer"><div class="footer-inner page">',
+        '<div><p class="footer-brand"><strong lang="en">RCCI INSIGHTS</strong><span>關鍵研究誌</span></p><p>' + safe(publisher.name) + '</p><p lang="en">' + safe(publisher.english) + '</p></div>',
+        '<div class="footer-links"><p>' + safe(issue.volume) + '・' + safe(issue.date) + '</p><p>' + link(publisher.url,'RCCI 官網') + link('mailto:' + publisher.email,'聯絡中心') + link('#top','回到刊首') + '</p></div>',
+      '</div></footer>'
+    ].join('');
+    // Open official pages outside the local mail reader.
+    for (const anchor of issueRoot.querySelectorAll('a[href^="https://"]')) {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+    }  </script>
+</body>
+</html>
